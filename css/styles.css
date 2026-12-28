@@ -1,0 +1,1220 @@
+/* ============================================================================
+ *  Anchor of Home — Dreamy Minimalist Starry-Navy & Warm Cream Design System
+ *  100% Offline-First · Mobile-Friendly Android PWA
+ * ============================================================================ */
+
+:root {
+  /* Night-sky slate-navy palette */
+  --sky-top: #28364C;
+  --sky-mid: #222F44;
+  --sky-bottom: #1A2537;
+
+  /* Warm cream / ivory card surface & 3D layered dusty-blue depth */
+  --cream: #F7EFE2;
+  --cream-soft: #FBF6ED;
+  --cream-tint: #EFE4D4;
+  --outline: #4A608C;
+  --depth-lip: #D9DFEE;
+  --depth-base: #667BA8;
+  --depth-shadow: rgba(8, 16, 28, 0.42);
+
+  /* Accent ocean / periwinkle blues */
+  --ocean-ink: #3E5480;
+  --ocean-soft: #667BA8;
+  --ocean-mist: #E9F1FC;
+  --ocean-border: #5972A3;
+
+  /* Typography colors */
+  --ink-dark: #2B1F1D;
+  --ink-body: #433734;
+  --ink-muted: #6C605C;
+  --star-cream: #F6EFE2;
+
+  /* Offline badge accents */
+  --ok-bg: rgba(145, 224, 187, 0.16);
+  --ok-border: rgba(145, 224, 187, 0.42);
+  --ok-dot: #7EE0B2;
+
+  /* Fonts (100% local system stacks for guaranteed offline rendering) */
+  --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Scale & spacing */
+  --radius-card: 22px;
+  --radius-tile: 14px;
+  --base-size: 16px;
+}
+
+body.large-text {
+  --base-size: 19px;
+}
+
+/* Reset & base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--base-size);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--ink-dark);
+  background: linear-gradient(165deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Keep SVG sprite mounted so gradient fills render across all browsers */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-xs {
+  width: 14px;
+  height: 14px;
+}
+
+/* ============================================================================
+ *  STARRY NIGHT-SKY BACKDROP
+ * ============================================================================ */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Subtle organic night-sky shimmer + scattered pinpoint stars */
+.star-dust {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 14%, rgba(247, 239, 226, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 18% 32%, rgba(247, 239, 226, 0.55) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 26% 8%, rgba(247, 239, 226, 0.72) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 42% 18%, rgba(247, 239, 226, 0.5) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 58% 9%, rgba(247, 239, 226, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 74% 16%, rgba(247, 239, 226, 0.6) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 89% 11%, rgba(247, 239, 226, 0.85) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 94% 28%, rgba(247, 239, 226, 0.65) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 6% 52%, rgba(247, 239, 226, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 14% 72%, rgba(247, 239, 226, 0.6) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 86% 48%, rgba(247, 239, 226, 0.75) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 68%, rgba(247, 239, 226, 0.58) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 11% 88%, rgba(247, 239, 226, 0.72) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 36% 93%, rgba(247, 239, 226, 0.55) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 68% 89%, rgba(247, 239, 226, 0.68) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 84% 92%, rgba(247, 239, 226, 0.8) 50%, transparent 100%),
+    radial-gradient(420px 320px at 18% 15%, rgba(120, 152, 206, 0.14), transparent 70%),
+    radial-gradient(460px 360px at 84% 78%, rgba(102, 123, 168, 0.16), transparent 70%);
+}
+
+.sky-sparkle {
+  position: absolute;
+  color: var(--star-cream);
+  opacity: 0.88;
+  filter: drop-shadow(0 0 6px rgba(247, 239, 226, 0.45));
+  animation: twinkle 4.8s ease-in-out infinite;
+}
+
+.sp-1 { top: 21%; right: 2.8%; width: 22px; height: 22px; animation-delay: 0s; }
+.sp-2 { top: 69%; left: 2.2%; width: 24px; height: 24px; animation-delay: 1.4s; }
+.sp-3 { bottom: 6%; right: 3.2%; width: 28px; height: 28px; animation-delay: 0.8s; }
+.sp-4 { bottom: 3.6%; right: 7.4%; width: 16px; height: 16px; opacity: 0.75; animation-delay: 2.3s; }
+.sp-5 { top: 44%; left: 1.8%; width: 14px; height: 14px; opacity: 0.65; animation-delay: 3.1s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.62; transform: scale(0.95); }
+  50% { opacity: 0.98; transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-sparkle {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+ *  PAGE SHELL & MINIMALIST TOP BAR
+ * ============================================================================ */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom));
+}
+
+.top-bar {
+  margin-bottom: 20px;
+}
+
+.top-identity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 12px;
+}
+
+.top-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-sparkle {
+  width: 19px;
+  height: 19px;
+  color: var(--star-cream);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(247, 239, 226, 0.35));
+}
+
+.serif-tracked {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(0.88rem, 2.8vw, 1.18rem);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--star-cream);
+  line-height: 1.2;
+}
+
+.dad-label {
+  text-align: right;
+  opacity: 0.94;
+  white-space: nowrap;
+}
+
+/* Compact, unobtrusive utility controls row */
+.top-utility-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 2px;
+}
+
+.utility-left,
+.utility-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(247, 239, 226, 0.08);
+  border: 1px solid rgba(247, 239, 226, 0.2);
+  color: rgba(247, 239, 226, 0.88);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.offline-pill.ready {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: #DDF7EA;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F6CF83;
+  flex-shrink: 0;
+}
+
+.offline-pill.ready .status-dot {
+  background: var(--ok-dot);
+  box-shadow: 0 0 8px rgba(126, 224, 178, 0.65);
+}
+
+.install-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 239, 226, 0.42);
+  background: rgba(247, 239, 226, 0.16);
+  color: var(--star-cream);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.install-chip:hover,
+.install-chip:active {
+  background: rgba(247, 239, 226, 0.26);
+  transform: translateY(-1px);
+}
+
+.sky-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 239, 226, 0.24);
+  background: rgba(247, 239, 226, 0.09);
+  color: var(--star-cream);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.sky-btn:hover {
+  background: rgba(247, 239, 226, 0.18);
+  border-color: rgba(247, 239, 226, 0.45);
+}
+
+.sky-btn.active {
+  background: var(--cream);
+  color: var(--ocean-ink);
+  border-color: var(--cream);
+}
+
+.aa-label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================================
+ *  3D-LAYERED WARM CREAM CARDS (Core Inspo Aesthetic)
+ * ============================================================================ */
+.canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.dream-card {
+  position: relative;
+  background: var(--cream);
+  border: 1.5px solid var(--outline);
+  border-radius: var(--radius-card);
+  /* Stepped 2-tone dusty-blue 3D layered bottom depth matching the inspo */
+  box-shadow:
+    0 4px 0 var(--depth-lip),
+    0 10px 0 var(--depth-base),
+    0 18px 34px var(--depth-shadow);
+  padding: 22px 20px 24px;
+}
+
+.card-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-kicker-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-body);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.kicker-rule {
+  flex: 1;
+  height: 1.2px;
+  background: rgba(74, 96, 140, 0.45);
+  border-radius: 999px;
+}
+
+.verse-ref-pill {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ocean-ink);
+  background: var(--ocean-mist);
+  border: 1px solid rgba(74, 96, 140, 0.3);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ *  CARD 1: HERO CARD (FEATURED VERSE FIRST + MESSAGE + SINGLE POLAROID)
+ * ============================================================================ */
+.hero-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Featured Verse FIRST */
+.hero-verse-block {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: var(--cream-soft);
+  border: 1px solid rgba(74, 96, 140, 0.28);
+  border-left: 3.5px solid var(--depth-base);
+  border-radius: 14px;
+}
+
+.hero-verse-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.03rem;
+  line-height: 1.58;
+  color: var(--ink-dark);
+}
+
+.hero-verse-text::before {
+  content: "“";
+  color: var(--ocean-soft);
+  font-size: 1.25em;
+  line-height: 0;
+  margin-right: 2px;
+}
+
+.hero-verse-text::after {
+  content: "”";
+  color: var(--ocean-soft);
+  font-size: 1.25em;
+  line-height: 0;
+  margin-left: 2px;
+}
+
+.hero-title {
+  margin: 0 0 8px;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink-dark);
+  line-height: 1.3;
+}
+
+.hero-message-body {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ink-body);
+}
+
+.hero-signoff {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ocean-ink);
+}
+
+/* Minimalist Nautical Horizon / Star Progress Accent & Heart Toggle */
+.horizon-bar {
+  margin-top: 16px;
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.horizon-track {
+  position: relative;
+  height: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.horizon-line {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--depth-base) 0%, var(--depth-base) 44%, rgba(102, 123, 168, 0.35) 44%, rgba(102, 123, 168, 0.35) 100%);
+}
+
+.horizon-dot {
+  position: absolute;
+  left: 44%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--depth-base);
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 0 1.5px var(--depth-base);
+  transform: translate(-50%, -50%);
+}
+
+.horizon-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.horizon-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ocean-soft);
+  opacity: 0.85;
+}
+
+/* Heart toggle button (shared across Hero, List rows, and Modal) */
+.heart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ocean-soft);
+  flex-shrink: 0;
+  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.heart-btn:hover {
+  background: rgba(102, 123, 168, 0.12);
+  transform: scale(1.08);
+}
+
+.heart-btn:active {
+  transform: scale(0.94);
+}
+
+.heart-btn .heart-solid {
+  display: none;
+}
+
+.heart-btn.hearted {
+  color: var(--depth-base);
+}
+
+.heart-btn.hearted .heart-outline {
+  display: none;
+}
+
+.heart-btn.hearted .heart-solid {
+  display: block;
+}
+
+/* Single Cherished Family Polaroid Frame */
+.hero-photo-col {
+  width: 100%;
+}
+
+.polaroid-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  border-radius: 18px;
+  transition: transform 0.22s ease;
+}
+
+.polaroid-trigger:hover {
+  transform: translateY(-2px);
+}
+
+.polaroid-trigger:focus-visible {
+  outline: 3px solid var(--depth-base);
+  outline-offset: 3px;
+}
+
+.polaroid-frame {
+  border-radius: 17px;
+  border: 1.5px solid var(--outline);
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(45, 62, 95, 0.16);
+}
+
+/* Cleanly trims the thin black outer margin of the scanned Instax Polaroid while preserving the full white Polaroid print & entire family */
+.polaroid-crop {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.polaroid-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.13);
+  transform-origin: center center;
+  transition: transform 0.35s ease;
+}
+
+.polaroid-trigger:hover .polaroid-crop img {
+  transform: scale(1.16);
+}
+
+.zoom-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 47, 68, 0.76);
+  color: var(--star-cream);
+  font-size: 0.72rem;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ============================================================================
+ *  CARD 2: "READ ME WHEN..." CARD (5 ITEMS WITH DREAMY PASTEL BLUE TILES)
+ * ============================================================================ */
+.letters-kicker-row {
+  margin-bottom: 18px;
+}
+
+.letters-heading {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.letters-progress {
+  font-size: 0.76rem;
+  color: var(--ocean-ink);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.letter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.letter-item:hover {
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(74, 96, 140, 0.24);
+  transform: translateY(-1px);
+}
+
+.letter-open-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.letter-open-btn:focus-visible {
+  outline: 2px solid var(--depth-base);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Dreamy Pastel Ocean-Blue Rounded Square Badge (Matches Inspo Track Tiles) */
+.scene-tile {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-tile);
+  border: 1.5px solid var(--ocean-border);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #A9CFF8;
+  box-shadow: 0 3px 10px rgba(74, 96, 140, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.letter-item:hover .scene-tile {
+  transform: scale(1.03);
+}
+
+.scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.letter-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.letter-item-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.28;
+}
+
+.letter-item-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+/* ============================================================================
+ *  FOOTER
+ * ============================================================================ */
+.page-footer {
+  margin-top: 26px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: rgba(246, 239, 226, 0.68);
+}
+
+/* ============================================================================
+ *  MODALS (LETTER SHEET, PHOTO LIGHTBOX, SYMBOLS & OFFLINE VAULT)
+ * ============================================================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 24, 38, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.dark-backdrop {
+  background: rgba(11, 18, 30, 0.9);
+}
+
+.modal-sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  max-height: min(88dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  animation: sheetIn 0.22s ease-out;
+}
+
+.cream-sheet {
+  background: var(--cream);
+  border: 1.5px solid var(--outline);
+  box-shadow:
+    0 4px 0 var(--depth-lip),
+    0 10px 0 var(--depth-base),
+    0 24px 50px rgba(6, 12, 24, 0.55);
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--cream-soft);
+  border-bottom: 1px solid rgba(74, 96, 140, 0.2);
+}
+
+.modal-symbol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.modal-mini-tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1.2px solid var(--ocean-border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.modal-star-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--ocean-mist);
+  border: 1.2px solid rgba(74, 96, 140, 0.35);
+  color: var(--ocean-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ocean-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 96, 140, 0.25);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ocean-ink);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.modal-close-btn:hover {
+  background: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.modal-close-btn.light {
+  background: rgba(247, 239, 226, 0.14);
+  border-color: rgba(247, 239, 226, 0.32);
+  color: var(--star-cream);
+}
+
+.modal-close-btn.light:hover {
+  background: rgba(247, 239, 226, 0.26);
+}
+
+.modal-scroll-content {
+  padding: 20px 22px 26px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Letter Reader Typography */
+.modal-letter-title {
+  margin: 0 0 10px;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.3;
+}
+
+.modal-letter-salutation {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ocean-ink);
+}
+
+.modal-letter-body p {
+  margin: 0 0 13px;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-body);
+}
+
+.modal-verse-box {
+  margin: 18px 0 16px;
+  padding: 14px 16px;
+  background: var(--ocean-mist);
+  border: 1px solid rgba(74, 96, 140, 0.28);
+  border-left: 3.5px solid var(--depth-base);
+  border-radius: 14px;
+}
+
+.modal-verse-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ocean-ink);
+  margin-bottom: 6px;
+}
+
+.modal-verse-box p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--ink-dark);
+}
+
+.modal-signoff {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(74, 96, 140, 0.3);
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ocean-ink);
+}
+
+/* Lightbox Modal */
+.lightbox-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: sheetIn 0.22s ease-out;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.lightbox-title {
+  font-size: 0.85rem;
+}
+
+.lightbox-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.lightbox-polaroid-frame {
+  width: 100%;
+  border-radius: 18px;
+  border: 2px solid rgba(247, 239, 226, 0.4);
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-polaroid-crop {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.lightbox-polaroid-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.13);
+  transform-origin: center center;
+}
+
+.lightbox-caption {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--star-cream);
+}
+
+/* Symbol Meanings & Offline Vault Modal */
+.symbols-intro {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.symbols-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.symbol-guide-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--cream-soft);
+  border: 1px solid rgba(74, 96, 140, 0.2);
+}
+
+.symbol-guide-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.3px solid var(--ocean-border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.symbol-guide-copy strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-dark);
+  margin-bottom: 2px;
+}
+
+.symbol-guide-copy p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--ink-body);
+}
+
+.offline-vault-box {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ocean-mist);
+  border: 1px solid rgba(74, 96, 140, 0.3);
+}
+
+.offline-vault-heading {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--ocean-ink);
+}
+
+.offline-detail-text {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  color: var(--ink-body);
+}
+
+.install-steps {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 0.84rem;
+  color: var(--ink-body);
+}
+
+.install-steps li {
+  margin-bottom: 5px;
+}
+
+.offline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary-ocean-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--outline);
+  background: var(--depth-base);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.primary-ocean-btn:hover {
+  background: var(--ocean-ink);
+  transform: translateY(-1px);
+}
+
+.secondary-outline-btn {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--outline);
+  background: var(--cream-soft);
+  color: var(--ocean-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.secondary-outline-btn:hover {
+  background: #FFFFFF;
+}
+
+/* ============================================================================
+ *  TOAST
+ * ============================================================================ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 80;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(24, 35, 52, 0.94);
+  border: 1px solid rgba(247, 239, 226, 0.28);
+  color: var(--star-cream);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================================
+ *  RESPONSIVE BREAKPOINTS (Tablet & Desktop Mirror the Inspo Layout)
+ * ============================================================================ */
+@media (min-width: 640px) {
+  .page-shell {
+    padding: 32px 26px 46px;
+  }
+
+  .dream-card {
+    padding: 26px 28px 28px;
+  }
+
+  /* 2 balanced columns for Read Me When items, 5th item centered neatly */
+  .letters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+  }
+
+  .letter-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 440px;
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 760px) {
+  .hero-card {
+    grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.95fr);
+    gap: 28px;
+  }
+
+  .polaroid-crop {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 420px) {
+  .top-identity-row {
+    gap: 8px;
+  }
+
+  .serif-tracked {
+    letter-spacing: 0.13em;
+    font-size: 0.84rem;
+  }
+
+  .scene-tile {
+    width: 58px;
+    height: 58px;
+  }
+
+  .dream-card {
+    padding: 18px 16px 20px;
+  }
+}
